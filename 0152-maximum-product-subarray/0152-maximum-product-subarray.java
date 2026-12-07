@@ -4,8 +4,8 @@ class Solution {
         int prefix=1;
         
         for(int i=0;i< nums.length;i++){
-            prefix *=nums[i];
-            max= Math.max(prefix,max);
+            prefix *= nums[i];
+            max = Math.max(prefix,max);
             if(prefix==0) prefix=1;
         }
         int suffix=1;
