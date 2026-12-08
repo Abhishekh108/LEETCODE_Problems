@@ -1,31 +1,27 @@
 class Solution {
     public int[][] merge(int[][] intervals) {
-        ArrayList<int[]> temp = new ArrayList<>();
+        
+        ArrayList< int[]> list = new ArrayList<>();
         Arrays.sort(intervals,(a,b)->Integer.compare(a[0],b[0]));
-        temp.add(intervals[0]);
-
-        for(int i=1;i<intervals.length;i++){
-            int last[]= temp.get(temp.size()-1); //java is not creating a new array its showing previous array
-            int s1= last[0];
-            int e1= last[1];
-            int s2=intervals[i][0];
-            int e2=intervals[i][1];
-
-            if(s2<=e1){
-                // collision
-                last[0]=Math.min(s1,s2);
-                last[1]=Math.max(e1,e2);
+        //list.add(intervals[0]);
+        for(int interval[] : intervals){
+            int start= interval[0];
+            int end=interval[1];       //[1 4]  start=5
+            if(list.size()==0 || list.get(list.size()-1)[1]<start){
+                list.add(interval);
             }
             else{
-                temp.add(intervals[i]);
+                //overlapping condition
+                // int lastend=list.get(list.size()-1)[1];
+                // lastend= Math.max(lastend,end);  mistakr
+                list.get(list.size()-1)[1]= Math.max(list.get(list.size()-1)[1], end);
             }
-
         }
-        int ans[][]= new int[temp.size()][2];
-        for(int i=0;i<temp.size();i++){
-            ans[i]=temp.get(i);
+        int ans[][]= new int[list.size()][2];
+        for(int i=0;i< ans.length;i++){
+            ans[i]=list.get(i);
         }
-        return ans;
+    return ans;
 
     }
 }
