@@ -1,6 +1,6 @@
 class Solution {
     public int findMinArrowShots(int[][] arr) {
-        Arrays.sort(arr,(a,b)->Integer.compare(a[0],b[0]));
+        Arrays.sort(arr,(a,b)->Integer.compare(a[1],b[1]));
 
         int overlap=0;
         int lastend= arr[0][1];
@@ -8,7 +8,7 @@ class Solution {
             if(arr[i][0]<=lastend){
                 //collision
                 overlap++;
-                lastend=Math.min(lastend,arr[i][1]);
+                //lastend=Math.min(lastend,arr[i][1]);
             }
             else{
                 //update lastend
