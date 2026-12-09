@@ -27,9 +27,9 @@ class Solution {
             else{
                 if(left< i) ans = s.substring(left,i)+" "+ ans;
                 while(i<=right && s.charAt(i)==' '){
-                i++;
-            }
-            left=i;  
+                    i++;
+                }
+                left=i;  
             }
             
 
