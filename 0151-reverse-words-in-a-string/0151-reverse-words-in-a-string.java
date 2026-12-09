@@ -1,44 +1,44 @@
 class Solution {
     public String reverseWords(String s) {
+        s.trim();
         int left=0;
         int n=s.length()-1;
         int right=s.length()-1;
 
         //remvove the leading zeros
-        while(left<n && s.charAt(left)==' '){
-            left++;
-        }
-        while(right>=0 && s.charAt(right)==' '){
-            right--;
-        }
+        // while(left<=right && s.charAt(left)==' '){
+        //     left++;
+        // }
+        // while(right>=left && s.charAt(right)==' '){
+        //     right--;
+        // }
+        
         // now putting the  numbers
         String ans = "";
         int i = left;
-        while (i <= right) {
 
-        if (s.charAt(i) != ' ') {
-            i++;
-        } 
-        else {
-            if (left < i) {
-                ans = s.substring(left, i) + " " + ans;
-            }
 
-            while (i <= right && s.charAt(i) == ' ') {
+        while(i<=right){
+            if(s.charAt(i) !=' '){
                 i++;
             }
+            //the  sky
+            //   i
+            else{
+                if(left< i) ans = s.substring(left,i)+" "+ ans;
+                while(i<=right && s.charAt(i)==' '){
+                i++;
+            }
+            left=i;  
+            }
+            
 
-            left = i;
+             
         }
-    }
-
-    // Add last word
-    if (left < i) {
-        ans = s.substring(left, i) + " " + ans;
-    }
-
-    return ans.trim();
-
+        if (left < i) {
+            ans = s.substring(left, i) + " " + ans;
+        }
+        return ans.trim();
     }
 }
 
