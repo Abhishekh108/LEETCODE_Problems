@@ -51,7 +51,7 @@ class Solution {
             num -= 4;
             ans += "IV";
         }
-        else {
+        else if(num>=1) {
             num -= 1;
             ans += "I";
         }
