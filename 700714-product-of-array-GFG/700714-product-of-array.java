@@ -3,7 +3,7 @@ class Solution {
         // code here
         long product =1;
         for(int i:arr){
-            product =((product%1000000007)*(i%1000000007))%1000000007;
+            product =(product*i)%1000000007;
         }
         return (int)product;
     }
