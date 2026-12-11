@@ -10,37 +10,26 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        //nth element from the last = total- n (5-2=3)
-        //here we have to find out the total element also;;;
-
-        //using Two pointer formula
+        if(head==null || head.next==null) return null;
         ListNode slow=head;
-        ListNode fast= head;
-        if(head.next==null) return null;  // only 1 element
+        ListNode fast=head;
         for(int i=0;i<n;i++){
-            //if n=2 =>0 1 total 2 
             fast=fast.next;
         }
-
-        //[1,2,3,4,5]
-        // s   f
-        while(fast != null && fast.next !=null){
+        // if fast become null then means 
+        //1 <= n <= no of linkedlist
+        if(fast==null){
+            //means fast paar chala gaya means stsrtign ko delete karna hai 
+            return head.next;
+        }
+        
+        while(fast!=null && fast.next!=null){
             slow=slow.next;
             fast=fast.next;
         }
-        if(fast == null){
-            return head.next;
-        }  // if List: 1 -> 2 -> 3   n = 3
-          //           remove head
-        
-
-        
-
-        
         slow.next=slow.next.next;
         return head;
     }
-    // return head;
 }
 
 // Synced seamlessly with LeetHub Pro
