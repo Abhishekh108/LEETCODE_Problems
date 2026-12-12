@@ -1,22 +1,22 @@
 class Solution {
-    public int[] finalPrices(int[] arr) {
+    public int[] finalPrices(int[] prices) {
+        //(buy ith items)where j is the minimum index such that j > i and prices[j] <= prices[i].
         Stack<Integer> stack= new Stack<>();
-        int n=arr.length;
-        int ans[]= new int[n];
-        for(int i=n-1;i>=0;i--){
-            while(!stack.isEmpty() && arr[i]< stack.peek()){
+        int arr[]= new int [prices.length];
+        for(int i=prices.length-1;i>=0;i--){
+            while(!stack.isEmpty() && stack.peek()>prices[i]){
                 stack.pop();
             }
             if(stack.isEmpty()){
-                ans[i]=arr[i];
-                stack.push(arr[i]);
+                arr[i]=prices[i];
+                stack.push(prices[i]);
             }
             else{
-                ans[i]=arr[i]-stack.peek();
-                stack.push(arr[i]);
+                arr[i]=prices[i]-stack.peek();
+                stack.push(prices[i]);
             }
         }
-        return ans;
+        return arr;
     }
 }
 
