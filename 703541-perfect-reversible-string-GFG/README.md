@@ -1,0 +1,3 @@
+# [Perfect Reversible String](https://www.geeksforgeeks.org/problems/perfect-reversible-string4828/1?source=explore)
+## Easy
+Given a string s, check if the reverse of every possible substring of s is also present as a substring in s.&nbsp;Examples:Input: s = "ab"Output: falseExplanation: All substrings are "a", "b", "ab" but the reverse of "ab" which is "ba" is not present in s.Input: s = "aba"Output: trueExplanation: Reverse of every possible substring is present in s.Input: s = "abc"Output: falseExplanation: The reverse of substring "abc" which is "cba" is not present in s.
