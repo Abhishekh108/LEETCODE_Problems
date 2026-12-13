@@ -1,0 +1,3 @@
+# [Max Odd Sum](https://www.geeksforgeeks.org/problems/max-odd-sum0651/1?source=explore)
+## Easy
+Given an array arr[] of integers, determine whether a subsequence exists with an odd sum. If such a subsequence exists, return the maximum possible odd sum. If no subsequence with an odd sum can be formed, return -1.Examples:Input: arr = [4, -3, 3, -5]Output: 7Explanation: The subsequence with the maximum odd sum is [4, 3], and the sum is 4 + 3 = 7.Input: arr = [2, 5, -4, 3, -1]Output: 9Explanation: The subsequence with the maximum odd sum is [2, 5, 3, -1], and the sum is 2 + 5 + 3 + (-1) = 9.
