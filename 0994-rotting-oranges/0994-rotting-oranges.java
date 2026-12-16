@@ -30,12 +30,12 @@ class Solution {
                         grid[nr][nc]=2;
                         q.add(new int[]{nr,nc});
                         fresh--;
-                        q.add(new int[]{nr,nc});
+                        
                     }
                 }
             }
 
-             minutes++;
+            minutes++;
         }
         if(fresh>0) return -1;
         return minutes-1;
