@@ -11,17 +11,21 @@ class Solution {
                 color[i]=0;
                 while(!q.isEmpty()){
                     int curr=q.poll();
-                    for(int next :graph[curr]){
-                        if(color[next]==-1){
-                            color[next]= 1- color[curr];
+                    for(int next : graph[curr]){
+                        if(color[next] == -1){ //not visited
+                            color[next]= 1-color[curr];
                             q.add(next);
+
                         }
-                        else if(color[next]== color[curr]){
+                         if(color[curr]==color[next]){
                             return false;
                         }
                     }
                 }
             }
+        }
+        for(int ele: color){
+            System.out.println(ele);
         }
         return true;
     }
