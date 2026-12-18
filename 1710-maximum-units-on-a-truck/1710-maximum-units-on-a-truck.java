@@ -6,14 +6,14 @@ class Solution {
         int n=boxtype.length;
         int  total=0;
         for(int i=0;i<n;i++){
-            if(boxtype[i][0]<=trucksize){
+            if(trucksize>boxtype[i][0]){
                 total +=boxtype[i][0]*boxtype[i][1];
-                trucksize -= boxtype[i][0];
+                trucksize-=boxtype[i][0];
             }
-            else if(boxtype[i][0]>trucksize && trucksize > 0){
-                total += trucksize *boxtype[i][1];
+            else if( trucksize<=boxtype[i][0]){
+                total +=trucksize*boxtype[i][1];
                 trucksize=0;
-                return total;
+                break;
             }
 
         }
