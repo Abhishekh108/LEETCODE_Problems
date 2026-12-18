@@ -2,9 +2,9 @@
 class Solution {
     public String decodeString(String s) {
         Stack<Integer> num = new Stack<>();
-        Stack<String> st = new Stack<>();
+        Stack<StringBuilder> st = new Stack<>();
 
-        String curr = "";
+        StringBuilder curr = new StringBuilder();
         int n = 0;
 
         for(int i = 0; i < s.length(); i++) {
@@ -18,25 +18,24 @@ class Solution {
                 st.push(curr);
 
                 n = 0;
-                curr = "";
+                curr = new StringBuilder();
             }
             else if(ch == ']') {
                 int count = num.pop();
-                String prev = st.pop();
+                StringBuilder prev = st.pop();
 
-                String temp = "";
                 for(int j = 0; j < count; j++) {
-                    temp += curr;
+                    prev.append(curr);
                 }
 
-                curr = prev + temp;
+                curr = prev;
             }
             else {
-                curr += ch;
+                curr.append(ch);
             }
         }
 
-        return curr;
+        return curr.toString();
     }
 }
 
