@@ -1,24 +1,34 @@
 class Solution {
-    public boolean canPlaceFlowers(int[] flowerbed, int n) {
+    public boolean canPlaceFlowers(int[] arr, int n) {
         if(n == 0) return true;
-        int i = 0;
-        while(i < flowerbed.length) {
-            if(flowerbed[i] == 1) {
+        int size= arr.length;
+        int i = 1;
+        if(arr[0]==0 && arr.length==1) return true;
+        if(arr[0]==0 && arr[1]==0){
+            arr[0]=1;
+            n--;
+        }
+        if(n <= 0) return true;
+
+        while(i < arr.length-1) {
+            if(arr[i] == 1) {
                 i = i + 2;
             }
-            else if(i == flowerbed.length-1 || flowerbed[i+1] != 1) {
+            else if(arr[i]==0 && arr[i-1]==0 && arr[i+1]==0){
+                arr[i]=1;
                 n--;
-                flowerbed[i] = 1;
-                i = i + 2;
+                i=i+2;
             }
-
-            else {
-                i = i + 1;
+            else{
+                i++;
             }
-
             if(n <= 0) return true;
         }
-
+        if(arr[size-1]==0 && arr[size-2]==0){
+            arr[size-1]=1;
+            n--;
+            if(n <= 0) return true;
+        }
         return false;
     }
 }
