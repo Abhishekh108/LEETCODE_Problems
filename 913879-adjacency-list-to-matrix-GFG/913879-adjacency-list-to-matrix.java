@@ -3,12 +3,11 @@ class Solution {
         // code here
         int arr[][]= new int[adj.size()][adj.size()];
         
-        for(int i = 0; i <adj.size(); i++) {
+        for(int i = 0; i < V; i++) {
             for(int j : adj.get(i)) {
-                arr[i][j] = 1;
+                        mat[i][j] = 1;
             }
         }
-        return arr;
     }
 }
 
