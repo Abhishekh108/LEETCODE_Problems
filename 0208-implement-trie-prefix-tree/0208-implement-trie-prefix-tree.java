@@ -2,25 +2,20 @@ class Trie {
     class Node {
         Node child[];
         boolean end;
-
         Node() {
             child = new Node[26];
             end = false;
         }
     }
-
     Node root;
-
     public Trie() {
         root = new Node();
     }
 
     public void insert(String s) {
         Node curr = root;
-
         for (int i = 0; i < s.length(); i++) {
-            int idx = s.charAt(i) - 'a';
-
+            int idx = s.charAt(i) - 'a'; 
             if (curr.child[idx] == null) {
                 curr.child[idx] = new Node();
             }
