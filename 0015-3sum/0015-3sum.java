@@ -1,34 +1,32 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] arr) {
-        List<List<Integer>> ans= new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
         Arrays.sort(arr);
+
         for(int i=0;i<arr.length;i++){
-            if(i>0 && arr[i]==arr[i-1]) continue;
-            int j=i+1;
-            int k=arr.length-1;
-            while(j<k){
-                int sum=arr[i]+arr[j]+arr[k];
-                if(sum==0){
-                    ArrayList<Integer>al= new ArrayList<>();
-                    al.add(arr[i]);
-                    al.add(arr[j]);
-                    al.add(arr[k]);
-                    ans.add(al);
-                    j++;
-                    k--;
-                    while(j<k && arr[k]==arr[k+1]){
-                        k--;
-                    }
-                    while(j<k && arr[j]==arr[j-1]){
-                        j++;
-                    }
+            int k=i+1;
+            int j=arr.length-1;
+            if(i>0 && arr[i]==arr[i-1])continue;
+            while(k<j){
+            if(arr[i]+arr[j]+arr[k]==0){
+                ArrayList<Integer> al= new ArrayList<>();
+                al.add(arr[i]); al.add(arr[k]); al.add(arr[j]);
+                ans.add(al);
+                k++;
+                j--;
+                while(k<j && arr[k-1]==arr[k]){
+                    k++;
                 }
-                else if(sum>0){
-                    k--;
+                while(j>k && arr[j]==arr[j+1]){
+                    j--;
                 }
-                else{
-                    j++;
-                }
+            }
+            else if(arr[i]+arr[j]+arr[k] < 0){
+                k++;
+            }
+            else{
+                j--;
+            }
             }
         }
         return ans;
