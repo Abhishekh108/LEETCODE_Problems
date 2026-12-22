@@ -1,33 +1,20 @@
+import java.util.*;
+
 class Solution {
     public boolean checkInclusion(String s1, String s2) {
-        int freq[] = new int[26];
-        int f[] = new int[26];
+
         int n = s1.length();
         int m = s2.length();
-
         if(n > m) return false;
-        // Frequency of s1
-        for(int i = 0; i < n; i++) {
-            freq[s1.charAt(i) - 'a']++;
-        }
-
-        int i = 0;
-
-        for(int j = 0; j < m; j++) {
-
-            // Add current character
-            f[s2.charAt(j) - 'a']++;
-
-            // Window size becomes n
-            if(j - i + 1 == n) {
-
-                if(Arrays.equals(freq, f)) {
-                    return true;
-                }
-
-                // Remove leftmost character
-                f[s2.charAt(i) - 'a']--;
-                i++;
+        char a[] = s1.toCharArray();
+        Arrays.sort(a);
+        String str = new String(a);
+        for(int i = 0; i <= m - n; i++) {
+            String temp = s2.substring(i, i + n);
+            char b[] = temp.toCharArray();
+            Arrays.sort(b);
+            if(Arrays.equals(a, b)) {
+                return true;
             }
         }
 
