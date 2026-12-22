@@ -1,36 +1,36 @@
-class Solution {                        //0      n-2 leaving last ele
-    public int maxamount(int arr[],int start,int end){
+class Solution {
+    public int maxamount(int arr[], int idx, int start, int end) {
 
-        int dp[]= new int[end-start+1];//excluding start or end
-        Arrays.fill(dp,-1);
-        dp[0]=arr[start];
-        
-        if(start==end) return dp[0];
+        int dp[] = new int[arr.length];
+        Arrays.fill(dp, -1);
 
-        dp[1]=Math.max(dp[0],arr[start+1]);
-
-        for(int i=2;i<dp.length;i++){
-            //arr might be 1 2 3 ...to n-1
-            // or          0 1 2 .....n-2
-            //always use index start and end for arr
-            dp[i]=Math.max(arr[start+i]+dp[i-2], dp[i-1]);
-        }
-        
-        return dp[dp.length-1]; //end=
+        return find(arr, idx, end, dp);
     }
+
+    public int find(int arr[], int idx, int end, int dp[]) {
+
+        if(idx > end) return 0;
+
+        if(dp[idx] != -1) return dp[idx];
+
+        int pick = arr[idx] + find(arr, idx+2, end, dp);
+        int npick = find(arr, idx+1, end, dp);
+
+        dp[idx] = Math.max(pick, npick);
+
+        return dp[idx];
+    }
+
     public int rob(int[] arr) {
-        //we have to calculate for 2 cases  
-        //1.take start
-        //2. take end and them do maximum
 
-        //i will do by tabulation method
-        int n=arr.length;
-        if(n==1) return arr[0];
-        
+        int n = arr.length;
 
-        int including_start=maxamount(arr,0,arr.length-2);//excluding last
-        int including_end=maxamount(arr,1,arr.length-1);
-        return Math.max(including_start,including_end);
+        if(n == 1) return arr[0];
+
+        int including_start = maxamount(arr, 0, 0, n-2);
+        int including_end = maxamount(arr, 1, 1, n-1);
+
+        return Math.max(including_start, including_end);
     }
 }
 
