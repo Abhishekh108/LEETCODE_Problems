@@ -5,19 +5,18 @@ class Solution {
         Arrays.fill(color,-1);
 
         Queue<Integer> q=new LinkedList<>();
-        for(int i=0;i<n;i++){
+        for(int i=0;i<graph.length;i++){
             if(color[i]==-1){
                 q.add(i);
                 color[i]=0;
                 while(!q.isEmpty()){
-                    int curr=q.poll();
-                    for(int next : graph[curr]){
-                        if(color[next] == -1){ //not visited
-                            color[next]= 1-color[curr];
+                    int curr= q.poll();
+                    for(int next :graph[curr]){
+                        if(color[next]==-1){
+                            color[next]=1-color[curr];
                             q.add(next);
-
                         }
-                         if(color[curr]==color[next]){
+                       if(color[next]==color[curr]){
                             return false;
                         }
                     }
