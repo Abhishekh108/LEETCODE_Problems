@@ -1,11 +1,19 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int count=0;
-        int candidate=0;
-        for(int num: nums){
-            if(count==0) candidate=num;
-            if(num==candidate) count++;
-        else count--;
+        int count=1;
+        int candidate=nums[0];
+        for(int i=1;i<nums.length;i++){
+            if(nums[i] !=candidate){
+                count--;
+                if(count==0){
+                candidate=nums[i];
+                count=1;
+            }
+            }
+            else{
+                count++;
+            }
+            
         }
         
          return candidate;
