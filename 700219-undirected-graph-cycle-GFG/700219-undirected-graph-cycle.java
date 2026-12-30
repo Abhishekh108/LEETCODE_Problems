@@ -12,14 +12,14 @@ class Solution {
             }
             
             while(!q.isEmpty()){
-                 int node = q.poll();
-                 for(int next: adj.get(node)){
+                 int curr = q.poll();
+                 for(int next: adj.get(curr)){
                      if(parent[next] ==-1){
-                         parent[next]=node;
+                         parent[next]=curr;
                          q.add(next);
                      }
                      else{
-                         if(parent[node] != next){
+                         if(parent[curr] != next){
                              return true;
                          }
                      }
