@@ -1,28 +1,34 @@
 class Solution {
     public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
-        boolean visited[]= new boolean[adj.size()];
+        int V= adj.size();
+        int parent[]= new int[V];
+        Arrays.fill(parent,-1);
+        Queue<Integer> q= new LinkedList<>();
         
-        for(int i=0;i< adj.size();i++){
-            if( !visited[i]){
-                if(dfs(adj,i,-1,visited)){
-                    return true;
-                }
+        for(int i=0;i<V;i++){
+            if(parent[i] ==-1){
+                parent[i]=i;
+            q.add(i);
             }
-        }
-        return false;
-    }
-    //writtting first dfs code then doing modification
-    boolean dfs(ArrayList<ArrayList<Integer>> adj, int start , int parent, boolean visited[]){
-        //already visited but not parent 
-        visited[start]=true;
-        
-        for( int node :adj.get(start)){
             
-            if(node==parent) continue;
-            if(visited[node] && node != parent) return true;
-           if(dfs(adj,node,start,visited)) return true;
+            while(!q.isEmpty()){
+                 int node = q.poll();
+                 for(int next: adj.get(node)){
+                     if(parent[next] ==-1){
+                         parent[next]=node;
+                         q.add(next);
+                     }
+                     else{
+                         if(parent[node] != next){
+                             return true;
+                         }
+                     }
+                 }
+            }
+            
         }
         return false;
+        
     }
 }
 
