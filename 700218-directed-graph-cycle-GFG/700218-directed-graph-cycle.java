@@ -1,45 +1,39 @@
 class Solution {
     public boolean isCyclic(ArrayList<ArrayList<Integer>> adj) {
-        int V = adj.size();
-        int indegree[] = new int[V];
-
-        // Calculate indegree separately
-        for(int i = 0; i < V; i++) {
-            for(int node : adj.get(i)) {
-                indegree[node]++;
+        // code here
+        // khans algorith // topological sort an BFS
+        
+        int indegree[] =new int [adj.size()];
+        Queue<Integer> q= new LinkedList<>();
+        
+         int count =0;
+        for(ArrayList<Integer> al:adj){
+            for(int i: al){
+                indegree[i]++;
             }
         }
-
-        Queue<Integer> q = new LinkedList<>();
-
-        for(int i = 0; i < V; i++) {
-            if(indegree[i] == 0) {
+        for(int i=0;i<indegree.length;i++){
+            if(indegree[i]==0){
                 q.add(i);
+                count++;
             }
         }
-
-        int count = 0;
-
-        while(!q.isEmpty()) {
-
-            int node = q.poll();
-            count++;
-
-            for(int adjNode : adj.get(node)) {
-
-                indegree[adjNode]--;
-
-                if(indegree[adjNode] == 0) {
-                    q.add(adjNode);
+        while(!q.isEmpty()){
+            int node= q.poll();
+            for(int i: adj.get(node)){
+                indegree[i]--;
+                if(indegree[i]==0){
+                    q.add(i);
+                    count++;
                 }
             }
         }
-        // Cycle detection
-        if(count != V) {
+        if(count != adj.size()){
             return true;
         }
-
         return false;
+        
+        
     }
 }
 
